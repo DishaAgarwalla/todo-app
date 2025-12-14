@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <h2><i class="fas fa-tasks"></i> Advanced To-Do</h2>
+        <div class="theme-controls">
+            <button id="darkToggle" title="Toggle Dark Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button id="clearAll" title="Clear All Tasks">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="input-section">
+        <div class="input-box">
+            <input type="text" id="taskInput" placeholder="Enter a task...">
+            <button id="addBtn" onclick="addTask()">
+                <i class="fas fa-plus"></i> Add
+            </button>
+        </div>
+        
+        <div class="task-options">
+            <div class="priority-selector">
+                <label>Priority:</label>
+                <select id="prioritySelect">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+            
+            <div class="due-date">
+                <label>Due:</label>
+                <input type="date" id="dueDate">
+            </div>
+        </div>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterTasks('all')">All</button>
+        <button class="filter-btn" onclick="filterTasks('pending')">Pending</button>
+        <button class="filter-btn" onclick="filterTasks('completed')">Completed</button>
+        <button class="filter-btn" onclick="filterTasks('today')">Today</button>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stats">
+            <span class="stat-item"><i class="fas fa-tasks"></i> <span id="totalTasks">0</span> Total</span>
+            <span class="stat-item"><i class="fas fa-check-circle"></i> <span id="completedTasks">0</span> Done</span>
+            <span class="stat-item"><i class="fas fa-clock"></i> <span id="pendingTasks">0</span> Pending</span>
+        </div>
+        <div class="sort-options">
+            <select id="sortSelect" onchange="sortTasks()">
+                <option value="added">Added Date</option>
+                <option value="due">Due Date</option>
+                <option value="priority">Priority</option>
+                <option value="name">Name</option>
+            </select>
+        </div>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <div class="empty-state" id="emptyState">
+        <i class="fas fa-clipboard-list"></i>
+        <h3>No tasks yet</h3>
+        <p>Add a task to get started!</p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
